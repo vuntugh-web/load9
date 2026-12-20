@@ -1,15 +1,12 @@
 {
   "display_name": "Load Companion",
-  "loading_order": 21,
+  "loading_order": 99,
+  "requires": [],
+  "optional": [],
   "js": "index.js",
   "css": "style.css",
   "author": "Load Companion Project",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "homePage": "https://github.com/vuntugh-web/load9",
-  "auto_update": true,
-  "minimum_client_version": "1.12.0",
-  "hooks": {
-    "activate": "init",
-    "disable": "onDisable"
-  }
+  "auto_update": true
 }
