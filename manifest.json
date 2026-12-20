@@ -6,7 +6,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Load Companion Project",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "homePage": "https://github.com/vuntugh-web/load9",
   "auto_update": true
 }
