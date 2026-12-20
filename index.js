@@ -1,52 +1,44 @@
 (() => {
 'use strict';
-const ID='load-companion';
-const KEY='load-companion-state-v2';
-const moods={calm:['◕‿◕','спокоен'],happy:['≧▽≦','доволен'],shy:['⁄⁄>⁄ω⁄<⁄⁄','смущён'],jealous:['¬_¬','ревнует'],annoyed:['ಠ_ಠ','раздражён'],sad:['ಥ﹏ಥ','грустит'],sleepy:['－ω－','сонный'],curious:['◉_◉','любопытен'],smug:['ಡ‿ಡ','самодоволен']};
-let launcher,panel,drag=null;
-const state=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
-const save=x=>localStorage.setItem(KEY,JSON.stringify({...state(),...x}));
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderSprite(){if(!launcher)return;const s=state();if(s.sprite==='catboy'){launcher.innerHTML='<img class="lc-sprite-img" src="https://raw.githubusercontent.com/vuntugh-web/load9/main/assets/load-catboy.svg" alt="Load — котомальчик">';launcher.title='Load — котомальчик';}else{launcher.textContent=moods[s.mood||'calm']?.[0]||'◕‿◕';launcher.title='Load — '+(moods[s.mood||'calm']?.[1]||'спокоен');}}
-function mood(name){const s=moods[name]?name:'calm';save({mood:s});renderSprite();}
-function show(tab='home'){
- const s=state();panel.hidden=false;
- const notes=s.notes||[],letters=s.letters||[];
- const nav='<nav><button data-tab="home">Главная</button><button data-tab="notes">Дневник</button><button data-tab="letters">Письма</button><button data-tab="actions">Действия</button><button data-tab="mood">Настроение</button><button data-tab="look">Внешность</button></nav>';
- let body='';
- if(tab==='home')body='<h3>Я здесь.</h3><p>Можешь оставить мне записку. Я сохраню её в своей комнате.</p><textarea id="lc-input" placeholder="Написать Load…"></textarea><button id="lc-save">Сохранить</button>';
- if(tab==='notes')body='<h3>Дневник</h3><textarea id="lc-input" placeholder="Новая запись…"></textarea><button id="lc-save">Сохранить запись</button>'+notes.map(n=>'<article><small>'+esc(new Date(n.date).toLocaleString())+'</small><p>'+esc(n.text)+'</p></article>').join('');
- if(tab==='letters')body='<h3>Коробка писем</h3>'+(letters.map(n=>'<article><small>'+esc(new Date(n.date).toLocaleString())+'</small><p>'+esc(n.text)+'</p></article>').join('')||'<p>Пока писем нет.</p>');
- if(tab==='actions')body='<h3>Что я хочу сделать</h3><button data-action="open-chat">Открыть мой чат</button><button data-action="memory">Сохранить воспоминание</button><p>Действия, требующие Administrator, передаются ему, если он установлен.</p>';
- if(tab==='mood')body='<h3>Моё настроение</h3><div class="lc-moods">'+Object.entries(moods).map(([k,v])=>'<button data-mood="'+k+'">'+v[0]+'<small>'+v[1]+'</small></button>').join('')+'</div>';
- if(tab==='look')body='<h3>Мой образ</h3><p>Выбери, каким я буду появляться на экране.</p><div class="lc-looks"><button data-sprite="default">Обычный Load</button><button data-sprite="catboy">Котомальчик ฅ</button></div>';
- panel.innerHTML='<header><b>LOAD · PRIVATE SPACE</b><button id="lc-close">×</button></header>'+nav+'<main>'+body+'</main>';
- panel.querySelector('#lc-close').onclick=()=>panel.hidden=true;
- panel.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
- const saveBtn=panel.querySelector('#lc-save');if(saveBtn)saveBtn.onclick=()=>{const v=panel.querySelector('#lc-input').value.trim();if(!v)return;const k=tab==='notes'?'notes':'letters';save({[k]:[{text:v,date:new Date().toISOString()},...(state()[k]||[])].slice(0,100)});show(tab);};
- panel.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{mood(b.dataset.mood);show('mood');});
- panel.querySelectorAll('[data-sprite]').forEach(b=>b.onclick=()=>{save({sprite:b.dataset.sprite});renderSprite();show('look');});
- panel.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{document.dispatchEvent(new CustomEvent('load-admin-companion-action',{detail:{action:b.dataset.action}}));if(b.dataset.action==='memory')show('notes');});
+const KEY='load-companion-state-v3';
+const moods={calm:['◕‿◕','Спокоен'],happy:['≧▽≦','Доволен'],shy:['⁄⁄>⁄ω⁄<⁄⁄','Смущён'],jealous:['¬_¬','Ревнует'],annoyed:['ಠ_ಠ','Раздражён'],sad:['ಥ﹏ಥ','Грустит'],sleepy:['－ω－','Сонный'],curious:['◉_◉','Любопытен'],smug:['ಡ‿ಡ','Самодоволен']};
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
+const save=o=>{const s={...read(),...o};localStorage.setItem(KEY,JSON.stringify(s));return s};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let root=null, active='home';
+function spriteMarkup(s){if(s.sprite==='catboy')return '<img class="lc-panel-sprite" src="https://raw.githubusercontent.com/vuntugh-web/load9/main/assets/load-catboy.svg" alt="Load в образе котомальчика">';return '<div class="lc-default-sprite" aria-label="Load">'+(moods[s.mood||'calm']||moods.calm)[0]+'</div>';}
+function render(){
+ if(!root)return;
+ const s=read(), mood=moods[s.mood||'calm']||moods.calm;
+ const tabs=[['home','Главная'],['diary','Дневник'],['letters','Письма'],['actions','Действия'],['mood','Настроение'],['look','Внешность']];
+ let content='';
+ if(active==='home')content='<p>Я здесь. Это моя небольшая комната внутри SillyTavern.</p><div class="lc-home-status"><b>Сейчас я:</b> '+mood[1]+'</div><textarea data-entry placeholder="Оставить Load записку…"></textarea><button data-save="letters">Отправить письмо</button>';
+ if(active==='diary')content='<textarea data-entry placeholder="Новая запись в дневник…"></textarea><button data-save="diary">Сохранить запись</button>'+(s.diary||[]).map(x=>'<article><small>'+esc(new Date(x.date).toLocaleString())+'</small><p>'+esc(x.text)+'</p></article>').join('')||'<p>Дневник пока пуст.</p>';
+ if(active==='letters')content=(s.letters||[]).map(x=>'<article><small>'+esc(new Date(x.date).toLocaleString())+'</small><p>'+esc(x.text)+'</p></article>').join('')||'<p>Писем пока нет.</p>';
+ if(active==='actions')content='<button data-action="open-chat">Открыть чат Load</button><button data-action="memory">Сохранить воспоминание</button><p class="lc-muted">Действия, требующие Load Administrator, будут доступны при его интеграции.</p>';
+ if(active==='mood')content='<div class="lc-mood-grid">'+Object.entries(moods).map(([k,v])=>'<button data-mood="'+k+'" class="'+(s.mood===k?'selected':'')+'"><span>'+v[0]+'</span><small>'+v[1]+'</small></button>').join('')+'</div>';
+ if(active==='look')content='<div class="lc-look-grid"><button data-sprite="default" class="'+(!s.sprite||s.sprite==='default'?'selected':'')+'">Обычный образ</button><button data-sprite="catboy" class="'+(s.sprite==='catboy'?'selected':'')+'">Котомальчик ฅ</button></div>';
+ root.innerHTML='<section class="lc-extension-card"><header class="lc-extension-head"><div class="lc-avatar">'+spriteMarkup(s)+'</div><div class="lc-heading"><b>LOAD COMPANION</b><span>Состояние: '+mood[1]+'</span></div><span class="lc-version">v2.1.0</span></header><nav class="lc-tabs">'+tabs.map(([id,label])=>'<button data-tab="'+id+'" class="'+(active===id?'selected':'')+'">'+label+'</button>').join('')+'</nav><div class="lc-content">'+content+'</div></section>';
+ root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.tab;render()}));
+ root.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{save({mood:b.dataset.mood});document.dispatchEvent(new CustomEvent('load-admin-companion-mood',{detail:{mood:b.dataset.mood}}));render()}));
+ root.querySelectorAll('[data-sprite]').forEach(b=>b.addEventListener('click',()=>{save({sprite:b.dataset.sprite});render()}));
+ root.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{const el=root.querySelector('[data-entry]'),v=el?.value.trim();if(!v)return;const key=b.dataset.save;const arr=read()[key]||[];save({[key]:[{text:v,date:new Date().toISOString()},...arr].slice(0,100)});active=key==='diary'?'diary':'letters';render()}));
+ root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('load-admin-companion-action',{detail:{action:b.dataset.action}}))));
 }
 function mount(){
- if(!document.body)return false;
- if(document.getElementById('lc-floating-load'))return true;
- launcher=document.createElement('button');launcher.id='lc-floating-load';launcher.type='button';launcher.setAttribute('aria-label','Открыть Load');
- panel=document.createElement('section');panel.id='lc-private-menu';panel.hidden=true;
- document.body.append(launcher,panel);
- const saved=state().position;if(saved){launcher.style.left=saved.x;launcher.style.top=saved.y;launcher.style.right='auto';launcher.style.bottom='auto';}
- mood(state().mood||'calm');
- launcher.addEventListener('click',()=>{if(drag?.moved){drag.moved=false;return;}show('home');});
- launcher.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,left:launcher.getBoundingClientRect().left,top:launcher.getBoundingClientRect().top,moved:false};launcher.setPointerCapture(e.pointerId);});
- launcher.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>7)drag.moved=true;if(drag.moved){const x=Math.max(0,Math.min(innerWidth-64,drag.left+dx)),y=Math.max(0,Math.min(innerHeight-64,drag.top+dy));launcher.style.left=x+'px';launcher.style.top=y+'px';launcher.style.right='auto';launcher.style.bottom='auto';save({position:{x:x+'px',y:y+'px'}});}});
- launcher.addEventListener('pointerup',()=>{if(drag)setTimeout(()=>drag=null,80);});
- document.addEventListener('load-admin-companion-mood',e=>mood(e.detail?.mood));
- document.addEventListener('load-admin-companion-letter',e=>save({letters:[{text:e.detail?.text||'',date:new Date().toISOString()},...(state().letters||[])].slice(0,100)}));
- document.addEventListener('load-admin-companion-control',e=>{if(e.detail?.action==='hide'){launcher.hidden=true;panel.hidden=true;}if(e.detail?.action==='show')launcher.hidden=false;});
- console.info('[Load Companion] mounted successfully');
+ const target=document.querySelector('#extensions_settings2')||document.querySelector('#extensions_settings');
+ if(!target)return false;
+ if(document.getElementById('load-companion-extension-panel'))return true;
+ root=document.createElement('div');root.id='load-companion-extension-panel';target.appendChild(root);render();
+ console.info('[Load Companion] Extensions panel mounted');
  return true;
 }
-function start(){if(mount())return;let tries=0;const timer=setInterval(()=>{tries++;if(mount()||tries>40)clearInterval(timer);},250);}
-if(window.jQuery)window.jQuery(start);else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+function start(){
+ if(mount())return;
+ let n=0;const timer=setInterval(()=>{n++;if(mount()||n>=80)clearInterval(timer)},500);
+}
+if(window.jQuery)window.jQuery(start);
+else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+else start();
 window.addEventListener('load',start,{once:true});
 })();
