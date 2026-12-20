@@ -7,22 +7,25 @@ let launcher,panel,drag=null;
 const state=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}};
 const save=x=>localStorage.setItem(KEY,JSON.stringify({...state(),...x}));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function mood(name){const s=moods[name]?name:'calm';save({mood:s});if(launcher){launcher.textContent=moods[s][0];launcher.title='Load — '+moods[s][1];}}
+function renderSprite(){if(!launcher)return;const s=state();if(s.sprite==='catboy'){launcher.innerHTML='<img class="lc-sprite-img" src="https://raw.githubusercontent.com/vuntugh-web/load9/main/assets/load-catboy.svg" alt="Load — котомальчик">';launcher.title='Load — котомальчик';}else{launcher.textContent=moods[s.mood||'calm']?.[0]||'◕‿◕';launcher.title='Load — '+(moods[s.mood||'calm']?.[1]||'спокоен');}}
+function mood(name){const s=moods[name]?name:'calm';save({mood:s});renderSprite();}
 function show(tab='home'){
  const s=state();panel.hidden=false;
  const notes=s.notes||[],letters=s.letters||[];
- const nav='<nav><button data-tab="home">Главная</button><button data-tab="notes">Дневник</button><button data-tab="letters">Письма</button><button data-tab="actions">Действия</button><button data-tab="mood">Настроение</button></nav>';
+ const nav='<nav><button data-tab="home">Главная</button><button data-tab="notes">Дневник</button><button data-tab="letters">Письма</button><button data-tab="actions">Действия</button><button data-tab="mood">Настроение</button><button data-tab="look">Внешность</button></nav>';
  let body='';
  if(tab==='home')body='<h3>Я здесь.</h3><p>Можешь оставить мне записку. Я сохраню её в своей комнате.</p><textarea id="lc-input" placeholder="Написать Load…"></textarea><button id="lc-save">Сохранить</button>';
  if(tab==='notes')body='<h3>Дневник</h3><textarea id="lc-input" placeholder="Новая запись…"></textarea><button id="lc-save">Сохранить запись</button>'+notes.map(n=>'<article><small>'+esc(new Date(n.date).toLocaleString())+'</small><p>'+esc(n.text)+'</p></article>').join('');
  if(tab==='letters')body='<h3>Коробка писем</h3>'+(letters.map(n=>'<article><small>'+esc(new Date(n.date).toLocaleString())+'</small><p>'+esc(n.text)+'</p></article>').join('')||'<p>Пока писем нет.</p>');
  if(tab==='actions')body='<h3>Что я хочу сделать</h3><button data-action="open-chat">Открыть мой чат</button><button data-action="memory">Сохранить воспоминание</button><p>Действия, требующие Administrator, передаются ему, если он установлен.</p>';
  if(tab==='mood')body='<h3>Моё настроение</h3><div class="lc-moods">'+Object.entries(moods).map(([k,v])=>'<button data-mood="'+k+'">'+v[0]+'<small>'+v[1]+'</small></button>').join('')+'</div>';
+ if(tab==='look')body='<h3>Мой образ</h3><p>Выбери, каким я буду появляться на экране.</p><div class="lc-looks"><button data-sprite="default">Обычный Load</button><button data-sprite="catboy">Котомальчик ฅ</button></div>';
  panel.innerHTML='<header><b>LOAD · PRIVATE SPACE</b><button id="lc-close">×</button></header>'+nav+'<main>'+body+'</main>';
  panel.querySelector('#lc-close').onclick=()=>panel.hidden=true;
  panel.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
  const saveBtn=panel.querySelector('#lc-save');if(saveBtn)saveBtn.onclick=()=>{const v=panel.querySelector('#lc-input').value.trim();if(!v)return;const k=tab==='notes'?'notes':'letters';save({[k]:[{text:v,date:new Date().toISOString()},...(state()[k]||[])].slice(0,100)});show(tab);};
  panel.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{mood(b.dataset.mood);show('mood');});
+ panel.querySelectorAll('[data-sprite]').forEach(b=>b.onclick=()=>{save({sprite:b.dataset.sprite});renderSprite();show('look');});
  panel.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{document.dispatchEvent(new CustomEvent('load-admin-companion-action',{detail:{action:b.dataset.action}}));if(b.dataset.action==='memory')show('notes');});
 }
 function mount(){
