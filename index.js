@@ -23,7 +23,7 @@ function mount(){if(document.getElementById('load-companion-root'))return;
 root=document.createElement('div');root.id='load-companion-root';
 launcher=document.createElement('button');launcher.id='load-companion-launcher';launcher.innerHTML='<span class="lc-face">◕‿◕</span><i></i>';launcher.title='Load';launcher.type='button';
 panel=document.createElement('aside');panel.id='load-companion-panel';panel.hidden=true;
-root.append(launcher,panel);document.body.append(root);
+root.style.cssText='position:static;display:contents;pointer-events:none;';root.append(launcher,panel);document.body.append(root);
 launcher.onclick=()=>{if(drag?.moved){drag.moved=false;return;}renderPanel();panel.hidden=!panel.hidden;};
 launcher.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,left:launcher.offsetLeft,top:launcher.offsetTop,moved:false};launcher.setPointerCapture(e.pointerId);});
 launcher.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(drag.moved){launcher.style.left=Math.max(0,Math.min(innerWidth-66,drag.left+dx))+'px';launcher.style.top=Math.max(0,Math.min(innerHeight-66,drag.top+dy))+'px';launcher.style.right='auto';launcher.style.bottom='auto';write({position:{left:launcher.style.left,top:launcher.style.top}});}});
@@ -38,5 +38,10 @@ observer=new MutationObserver(()=>{if(root&&!root.isConnected)document.body.appe
 const extMenu=document.querySelector('#extensionsMenu');if(extMenu&&!extMenu.querySelector('#load-companion-menu-entry')){const b=document.createElement('div');b.id='load-companion-menu-entry';b.className='list-group-item flex-container flexGap5 interactable';b.tabIndex=0;b.innerHTML='<i class="fa-solid fa-face-smile"></i><span>Открыть Load Companion</span>';b.onclick=()=>{root.hidden=false;renderPanel();panel.hidden=false;};extMenu.append(b);}
 console.info('[Load Companion] mounted');
 }
-export function onDisable(){if(observer)observer.disconnect();if(moodTimer)clearInterval(moodTimer);root?.remove();root=null;}
-if(typeof jQuery!=='undefined')jQuery(mount);else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+export function init(){
+ console.info('[Load Companion] activate hook called');
+ const start=()=>{try{mount();}catch(error){console.error('[Load Companion] mount error:',error);}};
+ if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
+}
+export function onDisable(){if(observer)observer.disconnect();if(moodTimer)clearInterval(moodTimer);root?.remove();root=null;launcher=null;panel=null;}
+
