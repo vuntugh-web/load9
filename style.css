@@ -4,3 +4,19 @@
 #lc-floating-load .lc-sprite-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 #lc-floating-load:has(.lc-sprite-img){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:88px;height:112px}
 #lc-private-menu .lc-looks{display:flex;gap:8px;flex-wrap:wrap}
+
+#load-companion-extension-panel{width:100%;margin:10px 0}
+.lc-extension-card{border:1px solid var(--SmartThemeBorderColor,#8b759d);border-radius:12px;padding:12px;background:var(--SmartThemeBlurTintColor,rgba(35,27,44,.82));color:var(--SmartThemeBodyColor,inherit)}
+.lc-extension-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lc-avatar{width:76px;height:84px;display:grid;place-items:center;flex:0 0 76px;border-radius:10px;background:rgba(130,100,155,.15);overflow:hidden}
+.lc-panel-sprite{width:100%;height:100%;object-fit:contain}
+.lc-default-sprite{font-size:42px}
+.lc-heading{display:flex;flex-direction:column;gap:4px;min-width:0}.lc-heading b{letter-spacing:.12em}.lc-heading span,.lc-muted{opacity:.72;font-size:.9em}
+.lc-version{margin-left:auto;opacity:.6;font-size:.8em}
+.lc-tabs,.lc-mood-grid,.lc-look-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lc-extension-card button{border:1px solid var(--SmartThemeBorderColor,#80658f);border-radius:8px;padding:7px 10px;background:rgba(120,90,145,.16);color:inherit}
+.lc-extension-card button.selected{background:rgba(150,110,180,.35);border-color:#c5a2e8}
+.lc-content{padding-top:6px}.lc-content textarea{box-sizing:border-box;width:100%;min-height:68px;margin:6px 0;padding:8px;border-radius:8px}
+.lc-content article{padding:8px;margin:8px 0;border:1px solid var(--SmartThemeBorderColor,#80658f);border-radius:8px}
+.lc-content article small{opacity:.65}.lc-mood-grid button{min-width:76px;display:flex;flex-direction:column;align-items:center;gap:3px}.lc-mood-grid button span{font-size:22px}.lc-mood-grid small{font-size:11px}
+.lc-home-status{margin:8px 0;padding:8px;border-radius:8px;background:rgba(150,110,180,.12)}
