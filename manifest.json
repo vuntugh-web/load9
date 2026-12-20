@@ -4,11 +4,12 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Load Companion Project",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "homePage": "https://github.com/vuntugh-web/load9",
   "auto_update": true,
   "minimum_client_version": "1.12.0",
   "hooks": {
+    "activate": "init",
     "disable": "onDisable"
   }
 }
