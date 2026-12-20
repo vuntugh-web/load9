@@ -36,9 +36,13 @@ function render(){
  root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.tab;render()}));
  root.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{save({mood:b.dataset.mood});document.dispatchEvent(new CustomEvent('load-admin-companion-mood',{detail:{mood:b.dataset.mood}}));render()}));
  root.querySelectorAll('[data-sprite]').forEach(b=>b.addEventListener('click',()=>{save({sprite:b.dataset.sprite});render()}));
- root.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{const el=root.querySelector('[data-entry]'),v=el?.value.trim();if(!v)return;const key=b.dataset.save,arr=read()[key]||[];save({[key]:[{text:v,date:new Date().toISOString()},...arr].slice(0,100)});active=key==='diary'?'diary':'letters';render()}));
+ root.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{const el=root.querySelector('[data-entry]'),v=el?.value.trim();if(!v)return;const key=b.dataset.save,arr=read()[key]||[];save({[key]:[{text:v,date:new Date().toISOString()},...arr].slice(0,100)});if(key==='letters')document.dispatchEvent(new CustomEvent('load-admin-companion-letter',{detail:{text:v}}));active=key==='diary'?'diary':'letters';render()}));
  root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('load-admin-companion-action',{detail:{action:b.dataset.action}}))));
 }
+document.addEventListener('load-admin-world-mood',event=>{
+ const mood=String(event.detail?.mood||'');
+ if(moods[mood]){save({mood});render();}
+});
 function mount(){
  const target=document.querySelector('#extensions_settings2')||document.querySelector('#extensions_settings');
  if(!target)return false;
