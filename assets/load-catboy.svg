@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420">
+<defs>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8d5df"/><stop offset=".55" stop-color="#777582"/><stop offset="1" stop-color="#393744"/></linearGradient>
+ <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292632"/><stop offset="1" stop-color="#100f18"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0ec"/><stop offset="1" stop-color="#e7c6c8"/></linearGradient>
+</defs>
+<!-- tail -->
+<path d="M226 315 C286 310 305 354 278 381 C257 402 222 386 218 367" fill="none" stroke="#393744" stroke-width="24" stroke-linecap="round"/>
+<path d="M226 315 C286 310 305 354 278 381 C257 402 222 386 218 367" fill="none" stroke="#777582" stroke-width="15" stroke-linecap="round"/>
+<!-- legs -->
+<path d="M116 306 L111 378 Q111 392 128 392 L151 392 L159 315Z" fill="#171620" stroke="#090910" stroke-width="3"/>
+<path d="M167 311 L173 378 Q174 392 191 392 L213 392 L207 310Z" fill="#211f2a" stroke="#090910" stroke-width="3"/>
+<path d="M110 379 Q94 388 98 401 Q101 410 151 408 Q163 406 153 393 L129 389Z" fill="#171620" stroke="#080810" stroke-width="3"/>
+<path d="M174 381 Q161 393 171 405 Q182 412 219 407 Q230 401 212 389 L191 390Z" fill="#171620" stroke="#080810" stroke-width="3"/>
+<!-- body -->
+<path d="M105 180 Q160 157 215 183 L229 310 Q166 337 91 310Z" fill="url(#coat)" stroke="#0b0a12" stroke-width="4"/>
+<path d="M145 180 L165 213 L184 180 L196 319 L130 319Z" fill="#17151f" stroke="#8e293e" stroke-width="3"/>
+<path d="M144 182 L161 204 L179 181" fill="none" stroke="#a83a50" stroke-width="4"/>
+<path d="M151 219 L177 219 M146 251 L181 251 M141 283 L185 283" stroke="#a83a50" stroke-width="3"/>
+<circle cx="164" cy="234" r="4" fill="#c6a7a0"/><circle cx="164" cy="267" r="4" fill="#c6a7a0"/>
+<!-- neck and face -->
+<path d="M141 154 L140 183 Q161 200 183 181 L180 151Z" fill="url(#skin)"/>
+<path d="M91 91 Q91 42 154 39 Q223 37 228 101 L219 153 Q205 193 162 194 Q117 191 99 151Z" fill="url(#skin)" stroke="#393744" stroke-width="3"/>
+<!-- cat ears -->
+<path d="M89 88 L73 10 Q72 0 85 9 L139 49Z" fill="#393744" stroke="#25232e" stroke-width="4"/>
+<path d="M83 28 L93 75 L119 54Z" fill="#d9aeb7"/>
+<path d="M193 49 L241 8 Q253 -1 252 15 L235 91Z" fill="#393744" stroke="#25232e" stroke-width="4"/>
+<path d="M210 54 L240 25 L229 76Z" fill="#d9aeb7"/>
+<!-- hair back -->
+<path d="M86 105 Q70 42 128 28 Q187 2 227 48 Q254 79 230 142 L218 177 L202 143 L191 104 L163 125 L138 91 L112 144 L101 174Z" fill="url(#hair)" stroke="#34323e" stroke-width="4"/>
+<!-- face -->
+<path d="M111 124 Q131 111 150 124" fill="none" stroke="#38303b" stroke-width="5" stroke-linecap="round"/>
+<path d="M174 124 Q195 111 212 123" fill="none" stroke="#38303b" stroke-width="5" stroke-linecap="round"/>
+<path d="M116 137 Q132 128 150 139 Q134 153 118 143Z" fill="#7663bb"/>
+<path d="M175 139 Q193 128 208 137 Q195 153 178 143Z" fill="#7663bb"/>
+<ellipse cx="135" cy="139" rx="4" ry="7" fill="#241d34"/><ellipse cx="192" cy="139" rx="4" ry="7" fill="#241d34"/>
+<path d="M156 158 Q165 164 175 157" fill="none" stroke="#a56e7d" stroke-width="3" stroke-linecap="round"/>
+<!-- fringe -->
+<path d="M83 109 Q80 43 140 31 Q193 17 226 63 Q213 76 192 76 Q177 104 157 114 Q157 85 146 68 Q130 103 110 119 L103 153 L91 141Z" fill="url(#hair)" stroke="#393744" stroke-width="4"/>
+<path d="M127 43 Q111 71 111 104 M153 35 Q145 72 149 100 M183 42 Q178 69 172 89" fill="none" stroke="#ece8f0" stroke-opacity=".55" stroke-width="4"/>
+<!-- arm raised -->
+<path d="M103 193 Q75 190 70 162 L63 111 Q63 96 76 97 Q87 98 88 111 L99 151 L126 166Z" fill="url(#coat)" stroke="#0b0a12" stroke-width="4"/>
+<path d="M63 111 Q51 94 61 84 Q72 76 80 92 L91 111 Q92 124 80 127 Q70 129 63 111Z" fill="url(#skin)" stroke="#cdaeb3" stroke-width="2"/>
+<!-- hand near collar -->
+<path d="M178 220 Q183 199 194 204 L207 220 Q216 235 205 245 Q194 251 183 237Z" fill="url(#skin)" stroke="#cdaeb3" stroke-width="2"/>
+<!-- collar -->
+<path d="M140 176 L160 201 L177 176 L188 196 L164 218 L131 195Z" fill="#24212c" stroke="#a83a50" stroke-width="3"/>
+</svg>
