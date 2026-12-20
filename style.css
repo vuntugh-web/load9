@@ -1,4 +1,4 @@
-#load-companion-root{position:fixed;inset:0;z-index:2147482000;pointer-events:none}
+#load-companion-root{position:static;display:contents;pointer-events:none}
 #load-companion-launcher{pointer-events:auto;position:fixed;right:18px;bottom:110px;width:66px;height:66px;border:2px solid #b99bd8;border-radius:50%;background:radial-gradient(circle at 35% 25%,#59436f,#21172f 75%);color:#f6eaff;box-shadow:0 3px 18px #9b72c988;display:grid;place-items:center;touch-action:none;cursor:grab;padding:0}
 #load-companion-launcher .lc-face{font-size:25px;font-weight:700}#load-companion-launcher i{position:absolute;width:10px;height:10px;right:2px;top:3px;border-radius:50%;background:#c58cff}
 #load-companion-panel{pointer-events:auto;position:fixed;right:12px;bottom:188px;width:min(360px,calc(100vw - 24px));max-height:65vh;overflow:auto;padding:12px;border:1px solid #aa8acb;border-radius:15px;background:#211a2b;color:#f3eafa;box-shadow:0 10px 35px #000b}
