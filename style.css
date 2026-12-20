@@ -20,3 +20,12 @@
 .lc-content article{padding:8px;margin:8px 0;border:1px solid var(--SmartThemeBorderColor,#80658f);border-radius:8px}
 .lc-content article small{opacity:.65}.lc-mood-grid button{min-width:76px;display:flex;flex-direction:column;align-items:center;gap:3px}.lc-mood-grid button span{font-size:22px}.lc-mood-grid small{font-size:11px}
 .lc-home-status{margin:8px 0;padding:8px;border-radius:8px;background:rgba(150,110,180,.12)}
+
+.lc-emotion-sprite{width:100%;height:100%;display:block;overflow:visible}
+.lc-mood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.lc-mood-grid button{min-width:0;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px}
+.lc-mood-grid button .lc-emotion-sprite{width:64px;height:64px}
+.lc-mood-grid button small{text-align:center;font-size:10px;line-height:1.2}
+.lc-avatar .lc-emotion-sprite{width:76px;height:76px}
+.lc-look-grid button{min-height:42px}
+@media(max-width:480px){.lc-mood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
